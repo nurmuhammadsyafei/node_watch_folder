@@ -1,0 +1,48 @@
+1. Jalankan npm init -y ( untuk buat package.json )
+2. Instal Dependency atau Library = "npm install chokidar exceljs mysql2 dotenv" <- bisa instal sekaligus semua, bisa juga satu satu
+    |   Library |   Fungsi                                                      |
+    | --------- | ------------------------------------------------------------- |
+    | chokidar  | Memantau folder — deteksi file baru masuk                     |
+    | exceljs   | Membaca isi file Excel (.xlsx)                                |
+    | mysql2    | Koneksi dan query ke database MySQL                           |
+    | dotenv    | Membaca konfigurasi dari file .env (host, password DB, dll)   | 
+
+3. buat file .env dan setting database disitu.
+4. buat file db.js dan tulis code connection
+
+
+
+#region Database ##########################################################################################
+
+CREATE TABLE app_parameter (
+  id        INT AUTO_INCREMENT PRIMARY KEY,
+  key_name  VARCHAR(100) NOT NULL,
+  value     VARCHAR(500) NOT NULL
+);
+
+INSERT INTO app_parameter (key_name, value) VALUES 
+  ('source_folder', 'C:/Users/mii07/Documents/17Syafei/App/Portfolio/node_watch_folder/source_folder'),
+  ('archive_folder', 'C:/Users/mii07/Documents/17Syafei/App/Portfolio/node_watch_folder/archive');
+
+
+CREATE TABLE app_siswa (
+  id             INT AUTO_INCREMENT PRIMARY KEY,
+  siswa          VARCHAR(255),
+  sekolah        VARCHAR(255),
+  kelas          VARCHAR(100),
+  kode_sekolah   VARCHAR(100),
+  nisn           VARCHAR(50),
+  tempat_lahir   VARCHAR(100),
+  tanggal_lahir  DATE,
+  alamat         TEXT,
+  wali           VARCHAR(255),
+  created_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+#endregion Database #######################################################################################
+
+1. Source Folder ditentukan di folder app_parameter.
+2. Destination Folder juga ditentukan di folder app_parameter.
+
+git :
+https://github.com/nurmuhammadsyafei/node_watch_folder.git
